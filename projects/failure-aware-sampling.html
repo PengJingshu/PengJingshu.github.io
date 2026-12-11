@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failure-Aware Sampling for Diffusion Policies | Jingshu Peng</title>
+<meta name="description" content="A CMU robot learning study on whether failure-aware sampling improves diffusion policy robustness under unseen dynamics disturbances.">
+<link rel="icon" type="image/svg+xml" href="../images/icon/jp-mark.svg">
+<link rel="stylesheet" href="../main.css?v=20261118-project-pages">
+<link rel="stylesheet" href="../projects.css?v=20261118">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="../#top" aria-label="Jingshu Peng, home">
+        <img src="../images/icon/jp-mark.svg" alt="" width="48" height="48">
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../#experience">Experience</a>
+        <a href="../#projects">Projects</a>
+        <a href="../#skills">Toolkit</a>
+        <a href="../#research">Research</a>
+      </nav>
+      <a class="nav-cta" href="mailto:jingshup@andrew.cmu.edu">Email Jingshu ↗</a>
+    </div>
+  </header>
+<main id="content" class="case-main">
+<div class="case-top" id="top"><a class="case-back" href="../#projects">Back to all projects</a><span class="case-index">Project 4 of 4</span></div>
+<article class="system-entry case-study" id="failure-aware-sampling">
+  <div class="system-top"><p class="domain">ROBOT LEARNING / ROBUSTNESS</p><div class="project-meta"><span>CMU</span><time datetime="2026">FALL 2026</time></div></div>
+  <h1>Failure-Aware Sampling for Diffusion Policies</h1>
+  <nav class="case-toc" aria-label="On this page"><a href="#contribution">My contribution</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#discussion">Discussion</a></nav>
+  <p>Robots can lose balance when the floor is more slippery than expected, the load changes, or an outside force pushes them. Training under every possible condition is expensive. Our five-person CMU robot learning team asked whether a diffusion policy could become more robust within a fixed training budget by practicing more often in conditions where it recently failed.</p>
+  <p id="contribution"><strong>My contribution.</strong> I expanded the MuJoCo comparisons to at least five runs with different random seeds per method, prepared the results figures, and improved the evaluation code to save successful trajectories. I also tested whether imitating successes from recent policy checkpoints could recover the gains from reinforcement learning.</p>
+  <h2 class="project-subheading" id="methods">Methods</h2>
+  <p>We fine-tuned pretrained policies with Diffusion Policy Policy Optimization (DPPO) on three simulated locomotion tasks: Walker2d, HalfCheetah, and Hopper. The training conditions combined changes in torso mass, ground friction, and external pushes in 36 groups. Uniform sampling selected each group equally. Failure-aware sampling (FAS) assigned more trials to groups with a higher recent failure rate while reserving some trials for uniform coverage. We also tested a learning-progress gate that downweighted groups showing little recent improvement.</p>
+  <p>We held the policy update and 16-million-step training budget fixed. To measure generalization, we evaluated the trained policies on held-out disturbance combinations and averaged the success rates with each condition group weighted equally.</p>
+  <h2 class="project-subheading" id="results">Results</h2>
+  <p>With the learning-progress gate, FAS improved held-out success on Walker2d and showed a smaller gain on HalfCheetah. On Hopper, the two methods both scored about 28%. The same training budget therefore produced different benefits across tasks.</p>
+  <div class="technical-grid">
+    <div><span>WALKER2D</span><strong>39.5% → 45.7%</strong><p>Held-out balanced success from uniform sampling to FAS with the learning-progress gate.</p></div>
+    <div><span>HALFCHEETAH</span><strong>45.9% → 49.8%</strong><p>Held-out balanced success under the same method comparison.</p></div>
+    <div><span>HOPPER</span><strong>About 28%</strong><p>Held-out balanced success for both methods, rounded to the nearest percentage point.</p></div>
+  </div>
+  <figure class="paper-figure">
+    <a class="figure-link" href="./dppo-fas-results.png" target="_blank" rel="noopener"><img src="./dppo-fas-results.png" width="1800" height="1000" loading="lazy" alt="Balanced success on training and held-out disturbances for five methods across Walker2d, Hopper, and HalfCheetah. The gated sampler leads on Walker2d and HalfCheetah. Hopper scores are similar across disturbance-trained policies."></a>
+    <figcaption>Compare the blue and dark-red bars in the bottom row for uniform sampling and FAS with the learning-progress gate on held-out disturbances. Each dot represents one training seed. <a href="./dppo-fas-results.png" target="_blank" rel="noopener">Open full-size figure ↗</a> · CMU team project results, 2026.</figcaption>
+  </figure>
+  <h2 class="project-subheading" id="discussion">Discussion and limitations</h2>
+  <p>The Hopper follow-up showed that FAS could help after removing the strongest pushes, which the policy struggled to learn within the training budget. This suggests that recent failures are most useful for deciding where to practice when the policy still has room to improve under those conditions. The locomotion tests ran in simulation. Testing on physical robots would help establish whether the gains transfer.</p>
+  <p class="stack-line"><span>STACK</span> Python · PyTorch · MuJoCo · Diffusion policies · Reinforcement learning</p>
+  <div class="paper-actions"><a class="button button-secondary" href="https://github.com/JingshuPeng930/dppo-fas" target="_blank" rel="noopener">View code on GitHub ↗</a><a class="button button-secondary" href="https://docs.google.com/presentation/d/1pkwafAhZZClNoqFr3iUd2PwXN2TtYTWZQKUctosBUbI/edit?usp=sharing" target="_blank" rel="noopener">View project slides ↗</a></div>
+</article>
+<nav class="case-pagination" aria-label="Browse projects">
+<a href="./center-of-mass.html" rel="prev"><span>Previous project</span><strong>Center of mass estimation</strong></a>
+<a href="../#projects" class="all-projects-link">All projects</a>
+<a href="./multi-view-manipulation.html" rel="next"><span>Next project</span><strong>Multi-view manipulation</strong></a>
+</nav>
+</main>
+<footer><div class="shell"><span>JINGSHU PENG / © 2026</span><a href="../">Home</a></div></footer>
+</body></html>
