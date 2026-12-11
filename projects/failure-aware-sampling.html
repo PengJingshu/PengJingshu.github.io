@@ -6,7 +6,7 @@
 <meta name="description" content="A CMU robot learning study on whether failure-aware sampling improves diffusion policy robustness under unseen dynamics disturbances.">
 <link rel="icon" type="image/svg+xml" href="../images/icon/jp-mark.svg">
 <link rel="stylesheet" href="../main.css?v=20261118-project-pages">
-<link rel="stylesheet" href="../projects.css?v=20261118">
+<link rel="stylesheet" href="../projects.css?v=20261211-rollouts">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -29,9 +29,9 @@
 <article class="system-entry case-study" id="failure-aware-sampling">
   <div class="system-top"><p class="domain">ROBOT LEARNING / ROBUSTNESS</p><div class="project-meta"><span>CMU</span><time datetime="2026">FALL 2026</time></div></div>
   <h1>Failure-Aware Sampling for Diffusion Policies</h1>
-  <nav class="case-toc" aria-label="On this page"><a href="#contribution">My contribution</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#discussion">Discussion</a></nav>
-  <p>Robots can lose balance when the floor is more slippery than expected, the load changes, or an outside force pushes them. Training under every possible condition is expensive. Our five-person CMU robot learning team asked whether a diffusion policy could become more robust within a fixed training budget by practicing more often in conditions where it recently failed.</p>
-  <p id="contribution"><strong>My contribution.</strong> I expanded the MuJoCo comparisons to at least five runs with different random seeds per method, prepared the results figures, and improved the evaluation code to save successful trajectories. I also tested whether imitating successes from recent policy checkpoints could recover the gains from reinforcement learning.</p>
+  <nav class="case-toc" aria-label="On this page"><a href="#contribution">My contribution</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#rollouts">Rollouts</a><a href="#discussion">Discussion</a></nav>
+  <p>Robots can lose balance when the floor is more slippery than expected, the load changes, or an outside force pushes them. Training under every possible condition is expensive. For this CMU robot learning project, I investigated whether a diffusion policy could become more robust within a fixed training budget by practicing more often in conditions where it recently failed.</p>
+  <p id="contribution"><strong>My contribution.</strong> I built the end-to-end project pipeline, from configuring the MuJoCo disturbance environments and fine-tuning the diffusion policies to evaluating checkpoints and analyzing results. I ran all of the locomotion experiments on Walker2d, HalfCheetah, and Hopper, including the uniform baselines, failure-aware sampling variants, and held-out evaluations. My teammates created additional demos for other tasks.</p>
   <h2 class="project-subheading" id="methods">Methods</h2>
   <p>We fine-tuned pretrained policies with Diffusion Policy Policy Optimization (DPPO) on three simulated locomotion tasks: Walker2d, HalfCheetah, and Hopper. The training conditions combined changes in torso mass, ground friction, and external pushes in 36 groups. Uniform sampling selected each group equally. Failure-aware sampling (FAS) assigned more trials to groups with a higher recent failure rate while reserving some trials for uniform coverage. We also tested a learning-progress gate that downweighted groups showing little recent improvement.</p>
   <p>We held the policy update and 16-million-step training budget fixed. To measure generalization, we evaluated the trained policies on held-out disturbance combinations and averaged the success rates with each condition group weighted equally.</p>
@@ -46,6 +46,46 @@
     <a class="figure-link" href="./dppo-fas-slide-6.png" target="_blank" rel="noopener"><img src="./dppo-fas-slide-6.png" width="2048" height="707" loading="lazy" alt="Slide 6 chart comparing pretrained, uniform sampling, and gated failure-aware sampling on training and held-out grids. On the held-out grid, rounded success rates for uniform and gated sampling are 40% and 46% for Walker2d, 28% for both on Hopper, and 46% and 50% for HalfCheetah."></a>
     <figcaption>Slide 6 of the CMU team presentation. In each panel, compare the blue and red bars in the held-out group for uniform sampling and failure-aware sampling with a learning-progress gate. <a href="./dppo-fas-slide-6.png" target="_blank" rel="noopener">Open full-size chart ↗</a></figcaption>
   </figure>
+  <h2 class="project-subheading" id="rollouts">Simulation rollouts</h2>
+  <p>These silent clips from slide 6 show individual MuJoCo rollouts for uniform sampling and failure-aware sampling with the learning-progress gate. The chart above reports success across evaluation trials.</p>
+  <div class="rollout-task">
+    <h3>Walker2d</h3>
+    <div class="rollout-pair">
+      <figure>
+        <figcaption>Uniform sampling</figcaption>
+        <video controls playsinline preload="none" width="1280" height="960" aria-label="Walker2d, Uniform sampling" poster="./dppo-fas/walker2d-uniform.jpg">
+          <source src="./dppo-fas/walker2d-uniform.mp4" type="video/mp4">
+          <a href="./dppo-fas/walker2d-uniform.mp4">Open the Walker2d Uniform sampling clip</a>
+        </video>
+      </figure>
+      <figure>
+        <figcaption>FAS + LP gate</figcaption>
+        <video controls playsinline preload="none" width="1280" height="960" aria-label="Walker2d, FAS + LP gate" poster="./dppo-fas/walker2d-fasp.jpg">
+          <source src="./dppo-fas/walker2d-fasp.mp4" type="video/mp4">
+          <a href="./dppo-fas/walker2d-fasp.mp4">Open the Walker2d FAS + LP gate clip</a>
+        </video>
+      </figure>
+    </div>
+  </div>
+  <div class="rollout-task">
+    <h3>HalfCheetah</h3>
+    <div class="rollout-pair">
+      <figure>
+        <figcaption>Uniform sampling</figcaption>
+        <video controls playsinline preload="none" width="1280" height="960" aria-label="HalfCheetah, Uniform sampling" poster="./dppo-fas/halfcheetah-uniform.jpg">
+          <source src="./dppo-fas/halfcheetah-uniform.mp4" type="video/mp4">
+          <a href="./dppo-fas/halfcheetah-uniform.mp4">Open the HalfCheetah Uniform sampling clip</a>
+        </video>
+      </figure>
+      <figure>
+        <figcaption>FAS + LP gate</figcaption>
+        <video controls playsinline preload="none" width="1280" height="960" aria-label="HalfCheetah, FAS + LP gate" poster="./dppo-fas/halfcheetah-fasp.jpg">
+          <source src="./dppo-fas/halfcheetah-fasp.mp4" type="video/mp4">
+          <a href="./dppo-fas/halfcheetah-fasp.mp4">Open the HalfCheetah FAS + LP gate clip</a>
+        </video>
+      </figure>
+    </div>
+  </div>
   <h2 class="project-subheading" id="discussion">Discussion and limitations</h2>
   <p>The Hopper follow-up showed that FAS could help after removing the strongest pushes, which the policy struggled to learn within the training budget. This suggests that recent failures are most useful for deciding where to practice when the policy still has room to improve under those conditions. The locomotion tests ran in simulation. Testing on physical robots would help establish whether the gains transfer.</p>
   <p class="stack-line"><span>STACK</span> Python · PyTorch · MuJoCo · Diffusion policies · Reinforcement learning</p>

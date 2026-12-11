@@ -52,3 +52,12 @@
 #contribution{scroll-margin-top:6rem}
 @media(max-width:700px){.project-preview-grid{grid-template-columns:1fr;gap:2.5rem}.case-main{width:calc(100% - 2rem);padding-top:1.5rem}.case-top{align-items:flex-start}.case-study h1{font-size:2.2rem}.case-pagination{grid-template-columns:1fr 1fr;gap:1rem}.case-pagination .all-projects-link{grid-column:1/-1;grid-row:2;text-align:center}.case-pagination a:last-child{grid-column:2;grid-row:1}.case-study>p{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.project-preview-media img{transition:none}}
+
+.rollout-task{margin-top:1.5rem}
+.rollout-task h3{margin-bottom:.75rem}
+.rollout-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.rollout-pair figure{margin:0;min-width:0;border:1px solid var(--line);background:var(--paper)}
+.rollout-pair figcaption{padding:.65rem .85rem;color:var(--ink);font-weight:700}
+.rollout-pair video{display:block;width:100%;height:auto;aspect-ratio:4/3;background:var(--ink)}
+.rollout-pair video:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+@media(max-width:580px){.rollout-pair{grid-template-columns:1fr}}
